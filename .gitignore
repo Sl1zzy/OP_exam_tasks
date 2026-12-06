@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Временные файлы рендеров и проверок
+.dsh-*/
+*.log
+
+# Служебные файлы Office
+~$*
+desktop.ini

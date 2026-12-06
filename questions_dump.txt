@@ -1,0 +1,58 @@
+[0] (Title) Список вопросов к экзамену по «Основам программирования»
+[1] (List Paragraph) Синтаксис языка C#. Алфавит.
+[2] (List Paragraph) Синтаксис языка C#. Типы данных.
+[3] (List Paragraph) Синтаксис языка C#. Переменные.
+[4] (List Paragraph) Синтаксис языка C#. Именованные константы.
+[5] (List Paragraph) Синтаксис языка C#. Операции.
+[6] (List Paragraph) Синтаксис языка C#. Приведение типов.
+[7] (List Paragraph) Синтаксис языка C#. Простейший ввод/вывод.
+[8] (List Paragraph) Синтаксис языка C#. Класс математических функций Math.
+[9] (List Paragraph) Синтаксис языка C#. Операторы языка.
+[10] (List Paragraph) Понятие объекта и класса.
+[11] (List Paragraph) Основные принципы ООП.
+[12] (List Paragraph) Состав класса.
+[13] (List Paragraph) ООП. Поля.
+[14] (List Paragraph) ООП. Константы.
+[15] (List Paragraph) ООП. Методы.
+[16] (List Paragraph) ООП. Ключевое слово this.
+[17] (List Paragraph) ООП. Конструкторы.
+[18] (List Paragraph) Стандартные классы. Массивы.
+[19] (List Paragraph) Стандартные классы. Символы.
+[20] (List Paragraph) Стандартные классы. Строки.
+[21] (List Paragraph) Стандартные классы. Класс Random.
+[22] (List Paragraph) Стандартные классы. Класс Object.
+[23] (List Paragraph) Состав класса в языке С#. Свойства.
+[24] (List Paragraph) Состав класса в языке С#. Индексаторы.
+[25] (List Paragraph) Состав класса в языке С#. Параметры методов.
+[26] (List Paragraph) Состав класса в языке С#. Операции класса.
+[27] (List Paragraph) Состав класса в языке С#. Деструктор.
+[28] (List Paragraph) Состав класса в языке С#. Вложенные типы данных.
+[29] (List Paragraph) Состав класса в языке С#. Метод Main.
+[30] (List Paragraph) Оператор try.
+[31] (List Paragraph) Генерирование исключений.
+[32] (List Paragraph) Класс Exception.
+[33] (List Paragraph) Пользовательские исключения.
+[34] (List Paragraph) Наследование в C#.
+[35] (List Paragraph) Полиморфизм в C#.
+[36] (List Paragraph) Бесплодные классы в C#.
+[37] (List Paragraph) Интерфейсы в C#.
+[38] (List Paragraph) Стандартные интерфейсы в C#.
+[39] (List Paragraph) Перегрузка операций отношения.
+[40] (List Paragraph) Особые классы. Структуры.
+[41] (List Paragraph) Особые классы. Перечисления.
+[42] (List Paragraph) Коллекция ArrayList.
+[43] (List Paragraph) Объекты файловой системы.
+[44] (List Paragraph) Байтовые потоки данных.
+[45] (List Paragraph) Текстовые потоки данных.
+[46] (List Paragraph) Двоичные потоки-обертки.
+[47] (List Paragraph) Сериализация объектов.
+[48] (List Paragraph) Делегаты.
+[49] (List Paragraph) Делегаты в параметрах методов.
+[50] (List Paragraph) Операции с делегатами.
+[51] (List Paragraph) События.
+[52] (List Paragraph) Программирование под Windows. Класс Control.
+[53] (List Paragraph) Программирование под Windows. Обработка событий.
+[54] (List Paragraph) Программирование под Windows. Класс Form.
+[55] (List Paragraph) Программирование под Windows. Диалоговые окна.
+[56] (List Paragraph) Программирование под Windows. Класс Application.
+[57] (List Paragraph) Программирование под Windows. Введение в графику.

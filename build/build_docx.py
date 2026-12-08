@@ -37,6 +37,17 @@ def load_content():
 QUESTIONS = load_content()
 
 
+def load_extra():
+    path = os.path.join(CONTENT_DIR, "cs_extra.py")
+    if not os.path.exists(path):
+        return []
+    module = importlib.import_module("cs_extra")
+    return sorted(module.CONTENT, key=lambda q: q["n"])
+
+
+EXTRA = load_extra()
+
+
 def shade(paragraph, fill="F3F5F8"):
     ppr = paragraph._p.get_or_add_pPr()
     shd = OxmlElement("w:shd")
@@ -149,7 +160,8 @@ def intro(doc):
          " В конце каждого вопроса — 4–6 тезисов: это каркас ответа на экзамене, "
          "к которому затем добавляются детали из основного текста."),
         ("Дополнительные вопросы.",
-         " В конце оставлен отдельный раздел — он пока пуст и будет пополняться."),
+         " Отдельный раздел в конце: вопросы, которые могут спросить сверх "
+         "основного списка. Сейчас в нём один вопрос — про статический конструктор."),
     ]
     for head, tail in items:
         p = doc.add_paragraph()
@@ -171,14 +183,29 @@ def contents(doc):
         r = p.add_run(f"{q['n']}. {q['title']}")
         r.font.size = Pt(10.5)
 
-    for title in ("Дополнительные вопросы", "Словарь терминов"):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(8)
+    p.paragraph_format.left_indent = Cm(0.9)
+    p.paragraph_format.first_line_indent = Cm(-0.9)
+    r = p.add_run("Дополнительные вопросы")
+    r.font.size = Pt(10.5)
+    r.bold = True
+
+    for q in EXTRA:
         p = doc.add_paragraph()
-        p.paragraph_format.space_before = Pt(8)
-        p.paragraph_format.left_indent = Cm(0.9)
-        p.paragraph_format.first_line_indent = Cm(-0.9)
-        r = p.add_run(title)
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.left_indent = Cm(1.6)
+        p.paragraph_format.first_line_indent = Cm(-0.7)
+        r = p.add_run(f"Д{q['n']}. {q['title']}")
         r.font.size = Pt(10.5)
-        r.bold = True
+
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(8)
+    p.paragraph_format.left_indent = Cm(0.9)
+    p.paragraph_format.first_line_indent = Cm(-0.9)
+    r = p.add_run("Словарь терминов")
+    r.font.size = Pt(10.5)
+    r.bold = True
 
     doc.add_page_break()
 
@@ -220,8 +247,8 @@ def heading(doc, text, page_break=True):
     return h
 
 
-def add_question(doc, q):
-    heading(doc, f"{q['n']}. {q['title']}")
+def add_question(doc, q, page_break=True, prefix=""):
+    heading(doc, f"{prefix}{q['n']}. {q['title']}", page_break=page_break)
 
     for kind, payload in q["blocks"]:
         if kind == "lead":
@@ -267,11 +294,15 @@ def add_question(doc, q):
 
 def add_extra_section(doc):
     heading(doc, "Дополнительные вопросы")
-    p = doc.add_paragraph()
-    r = p.add_run("Раздел пока пуст — сюда будут добавляться дополнительные вопросы "
-                  "по мере их появления.")
-    r.italic = True
-    r.font.size = Pt(11)
+    if not EXTRA:
+        p = doc.add_paragraph()
+        r = p.add_run("Раздел пока пуст — сюда будут добавляться дополнительные вопросы "
+                      "по мере их появления.")
+        r.italic = True
+        r.font.size = Pt(11)
+        return
+    for i, q in enumerate(EXTRA):
+        add_question(doc, q, page_break=(i > 0), prefix="Д")
 
 
 def add_glossary(doc):
